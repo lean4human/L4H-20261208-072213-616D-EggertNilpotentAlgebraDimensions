@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes finite fields and infinite perfect fields.",
+      "clause": "perfect-field",
+      "conclusion": "The scalar field in both finranks is F.",
+      "definitions": "CharP identifies the field characteristic. PerfectRing gives surjectivity of the characteristic-p Frobenius.",
+      "dependencies": "Mathlib.FieldTheory.Perfect supplies the perfectness class and Frobenius surjectivity.",
+      "hypotheses": "A prime characteristic is automatic for a field of positive characteristic.",
+      "nonvacuity": "For example, F₂ and its algebraic closure are allowed.",
+      "quantifiers": "The proposition ranges over all primes p and all perfect fields of characteristic p.",
+      "scope_and_credit": "Eggert (1971) works with finite algebras over finite fields in (C). Bergman v2, Conjecture 1, states the perfect-field formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra and nonzero algebras without a multiplicative identity are included.",
+      "clause": "algebra-and-bilinearity",
+      "conclusion": "The finrank on the right is the dimension of the entire algebra.",
+      "definitions": "NonUnitalCommRing gives associative commutative multiplication with both distributive laws. IsScalarTower gives (c • x) * y = c • (x * y). Commutativity yields the right scalar law, which SMulCommClass records.",
+      "dependencies": "Mathlib supplies the ring, module and scalar compatibility classes.",
+      "hypotheses": "FiniteDimensional is over the same field as the action in both scalar laws. Nilpotence appears as the antecedent of the target inequality.",
+      "nonvacuity": "The ideal (t) in F[t]/(t^(p+1)) is a finite-dimensional example with a nonzero p-th power.",
+      "quantifiers": "Every algebra over the chosen F is quantified, with one type for its underlying space and ring.",
+      "scope_and_credit": "Bergman v2, Conventions 2, explicitly assumes associativity and allows algebras without a unit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero represents length one and allows the zero algebra.",
+      "clause": "common-positive-nilpotence",
+      "conclusion": "Every tuple at the chosen length has product zero.",
+      "definitions": "The index k is d−1. PositiveProduct starts at one factor and multiplies by the first factor at every successor.",
+      "dependencies": "The definitions use Fin and the multiplication and zero operations of A.",
+      "hypotheses": "The associative and distributive laws make this equivalent to R^d = 0 when R^d is the span of all d-fold products.",
+      "nonvacuity": "Every vector space equipped with zero multiplication satisfies the condition at length two.",
+      "quantifiers": "Choose one positive length before quantifying over all tuples of that length.",
+      "scope_and_credit": "Bergman v2, p. 1, defines nilpotence by a common positive power of the algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This includes characteristic two and the case of zero Frobenius image.",
+      "clause": "frobenius-power-image",
+      "conclusion": "The range contains zero and is an F-subspace. Its span is the same subspace and hence has exactly the dimension in the paper.",
+      "definitions": "PositivePower is the product of k+1 copies of x. Frobenius additivity and (c • x)^p = c^p • x^p give addition and scalar closure because F is perfect.",
+      "dependencies": "PowerImage.lean independently compiles against the frozen Target.lean and proves equality of the two submodules using unitization.",
+      "hypotheses": "Primality ensures p−1+1 = p. The algebra is commutative and has characteristic p by its F-module structure.",
+      "nonvacuity": "In (t) inside F[t]/(t^(p+1)), the image is the line F·t^p.",
+      "quantifiers": "The range includes the p-th power of every x in A, with k = p−1 in the target.",
+      "scope_and_credit": "Bergman v2, equations (1)–(2) and Conventions 2, describe the image and its closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional case is equality. No dimension cap or extra grading appears in the quantified proposition.",
+      "clause": "eggert-dimension-bound",
+      "conclusion": "The p-multiple of the power-image dimension is bounded above by the algebra dimension, as in (C) at i = 1 and equation (3).",
+      "definitions": "Module.finrank gives natural-number dimension, with finite-dimensionality inherited by the power subspace.",
+      "dependencies": "The complete target elaborates as Prop under Lean 4.35.0 and the frozen Mathlib manifest. The independently compiled image lemma establishes the subspace identification.",
+      "hypotheses": "The field, algebra and nilpotence conditions are all included in the frozen declaration.",
+      "nonvacuity": "The truncated polynomial ideal (t) in F[t]/(t^(p+1)) has dimension p and image dimension one.",
+      "quantifiers": "The inequality is asserted for every allowed p, F and A once the common nilpotence condition holds.",
+      "scope_and_credit": "N. H. Eggert, (C), pp. 631–632 (1971), and George M. Bergman’s perfect-field formulation in Conjecture 1. Bergman’s Conjecture 8 is separately numbered and follows from Conjecture 1 by Lemma 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13ad8ac1942ac4681d6a4cf7e3194d97901ae99ebc4b7b70f3d2c8a57f549508",
+  "repository": "lean4human/L4H-20261208-072213-616D-EggertNilpotentAlgebraDimensions",
+  "reviewer_operation": "site-review-0uD0AGcVoX9HOYrkT-eELaVs777xtnEGZbQkeWxNQSg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and Lean definitions preserve every hypothesis and the complete inequality of Bergman v2 Conjecture 1, credited to Eggert (1971) with the original finite-field setting identified. In (C), applying the first step to J^(i−1) gives each successive step. In a perfect-field counterexample, powers of a basis span the Frobenius image. Specializing the finitely generated F_p-algebra of multiplication constants with a nonzero rank minor inverted preserves that rank lower bound, associativity, commutativity and the nilpotence identities over a finite residue field. The adjacent catalogue entries and the three TrureTuring refutations address other quantified propositions.",
+  "source_digest": "b3c48342a3d1336f40df085d0238d5ffeaa76c2fa572fee77a92ba6ab3f9395c",
+  "target_id": "proposition"
+}
