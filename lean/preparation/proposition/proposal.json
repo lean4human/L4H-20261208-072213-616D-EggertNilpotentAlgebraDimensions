@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a perfect field of positive prime characteristic \\(p\\)",
+      "id": "perfect-field",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime] (F : Type u) [Field F] [CharP F p] [PerfectRing F p]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite-dimensional nilpotent commutative associative \\(F\\)-algebra, with no unit required",
+      "id": "algebra-and-bilinearity",
+      "lean_fragment": "(A : Type v) [NonUnitalCommRing A] [Module F A] [IsScalarTower F A A]\n    [SMulCommClass F A A] [FiniteDimensional F A]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means that there exists an integer \\(d\\ge 1\\) such that \\(x_1\\cdots x_d=0\\)",
+      "id": "common-positive-nilpotence",
+      "lean_fragment": "∃ k : ℕ, ∀ xs : Fin (k + 1) → A, EggertConjecture.positiveProduct k xs = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R^{(p)}=\\{x^p\\mid x\\in R\\}.",
+      "id": "frobenius-power-image",
+      "lean_fragment": "Submodule.span F (Set.range fun x : A => EggertConjecture.positivePower x k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_F R\\ge p\\,\\dim_F R^{(p)}.",
+      "id": "eggert-dimension-bound",
+      "lean_fragment": "p * Module.finrank F (EggertConjecture.powerSpan F A (p - 1)) ≤ Module.finrank F A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f95d9694ad56238a975884d78ca91df5f6fef31c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full first-step Frobenius dimension bound in the perfect-field formulation, with an explicit positive product length for nilpotence.",
+      "credit": "N. H. Eggert proposed (C) in 1971. George M. Bergman states its perfect-field formulation in Conjecture 1 of arXiv:1206.0326v2.",
+      "motivation": "Eggert asked how the dimensions of successive Frobenius images constrain the quasi-regular groups of finite nilpotent algebras.",
+      "statement": "Let \\(F\\) be a perfect field of positive prime characteristic \\(p\\), and let \\(R\\) be a finite-dimensional nilpotent commutative associative \\(F\\)-algebra, with no unit required. Write\n\\[\nR^{(p)}=\\{x^p\\mid x\\in R\\}.\n\\]\nProve or disprove that every such \\(R\\) satisfies\n\\[\n\\dim_F R\\ge p\\,\\dim_F R^{(p)}.\n\\]",
+      "title": "Eggert’s conjecture on the dimensions of nilpotent algebras"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画完美域表述下的一般第一步维数界，并以统一的正乘积长度定义幂零性。",
+      "credit": "N. H. Eggert 于 1971 年提出 (C)。George M. Bergman 在 arXiv:1206.0326v2 的猜想 1 中给出完美域表述。",
+      "motivation": "Eggert 研究有限幂零代数的相继 Frobenius 幂像维数如何约束拟正则群。",
+      "statement": "设 \\(F\\) 是正素特征 \\(p\\) 的完美域，\\(R\\) 是有限维幂零交换结合 \\(F\\)-代数，乘法无须有单位元。记\n\\[\nR^{(p)}=\\{x^p\\mid x\\in R\\}.\n\\]\n证明或否证对每个这样的 \\(R\\) 都有\n\\[\n\\dim_F R\\ge p\\,\\dim_F R^{(p)}.\n\\]",
+      "title": "Eggert 关于幂零代数维数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-072213-616D-EggertNilpotentAlgebraDimensions",
+  "review_scope": {
+    "boundary_cases": "Characteristic two, the zero algebra and zero power-image dimension are included. No identity is required.",
+    "correspondence": {
+      "conclusion": "For every admissible algebra, p times the dimension of the p-th-power image is at most the dimension of the algebra.",
+      "correspondence": "The manuscript clauses align with the frozen Lean fragments. The frozen target, the portal preparation copy and the decoded Lean input are byte-identical. The original production response preserves both language versions.",
+      "definitions": "A finite-dimensional nonunital commutative associative F-algebra is modeled using a ring, a finite-dimensional module and bilinear scalar laws. The target’s power span equals the Frobenius image under these hypotheses.",
+      "hypotheses": "Positive prime characteristic, perfectness, commutativity, associativity, bilinearity, finite dimensionality and common positive-length nilpotence.",
+      "reviewer": "site-review-0uD0AGcVoX9HOYrkT-eELaVs777xtnEGZbQkeWxNQSg",
+      "scope": "The first step implies all of (C) by applying it to successive Frobenius-image subalgebras. For this inequality finite-field validity extends to perfect fields by specialization of structure constants while retaining a nonzero rank minor. The semigroup Conjecture 8 is separately stated and is a consequence by Bergman’s Lemma 9.",
+      "source_statement": "Eggert, Pacific Journal of Mathematics 36 (1971), pp. 631–632, introductory conjecture and (C) at i = 1. Bergman, arXiv:1206.0326v2, §1, Conjecture 1 and equation (3), with Conventions 2 on p. 2."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and all manifest package revisions were checked locally. The frozen target and the power-image equality both compiled with warnings treated as errors.",
+    "domains": "All primes, perfect fields of the indicated characteristic, and finite-dimensional nilpotent commutative associative algebras over each such field.",
+    "nonvacuity": "The ideal generated by t in F[t]/(t^(p+1)) supplies an admissible example attaining equality for every allowed p and F.",
+    "preparer": "site-publication-f95d9694ad56238a975884d78ca91df5f6fef31c",
+    "reviewer": "site-review-0uD0AGcVoX9HOYrkT-eELaVs777xtnEGZbQkeWxNQSg",
+    "source_sha256": "b3c48342a3d1336f40df085d0238d5ffeaa76c2fa572fee77a92ba6ab3f9395c",
+    "target_digest": "e1bb71af5e36d889bc0c867371d99a49e9fa5d2c976dbcd206dd0828e6219098"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. H. Eggert"
+    ],
+    "locator": "Eggert (1971), p. 631, introductory conjecture, and §2, p. 632, (C) at i = 1. Perfect-field formulation in Bergman, arXiv:1206.0326v2, §1, Conjecture 1, equation (3), printed p. 1, with Conventions 2, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Eggert (1971), Theorem 2.2, proves the bound for two linearly independent p-th powers over a perfect field. Together with the elementary rank-zero and rank-one cases this gives the conjecture for power-image dimension at most two. Stack (1996), Theorem 2, proves the dimension-two case for the subalgebra generated by p-th powers over any field of characteristic p, including for noncommutative algebras. Bergman §6 reports Bautista’s extension to image dimension at most three, Stack’s later proofs, and Amberg–Kazarin’s extension to at most four. Bergman’s Corollary 4 proves the bound for a positive grading generated in degree one when the p-th powers of the degree-two component vanish. McLean’s 2004 and 2006 papers treat specified graded cases and prove a weaker general bound in the degree-one-generated graded setting. McLean (2004) also handles radicals of finite abelian group algebras. Kim and Park (2005) prove the nilpotent monomial case. Korbelář (2010, 2015) proves the inequality when the p-th power subalgebra is generated by at most two elements. Hammoudi’s 2005 correction withdraws the 2002 claim of a general proof. Bergman §6 also rejects the correction’s claim for the entire graded case.",
+    "revision": "f95d9694ad56238a975884d78ca91df5f6fef31c",
+    "sha256": "b3c48342a3d1336f40df085d0238d5ffeaa76c2fa572fee77a92ba6ab3f9395c"
+  },
+  "source_digest": "b3c48342a3d1336f40df085d0238d5ffeaa76c2fa572fee77a92ba6ab3f9395c",
+  "sources": {
+    "README.md": {
+      "sha256": "b3c48342a3d1336f40df085d0238d5ffeaa76c2fa572fee77a92ba6ab3f9395c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Perfect\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\nimport Mathlib.Data.Fin.Basic\n\nuniverse u v\n\n/-- The ordered product of a tuple with `k + 1` entries. -/\ndef EggertConjecture.positiveProduct {A : Type v} [Mul A] :\n    (k : ℕ) → (Fin (k + 1) → A) → A\n  | 0, xs => xs 0\n  | k + 1, xs => xs 0 * EggertConjecture.positiveProduct k (fun i => xs i.succ)\n\n/-- The power with `k + 1` factors, defined using only multiplication. -/\ndef EggertConjecture.positivePower {A : Type v} [Mul A] (x : A) (k : ℕ) : A :=\n  EggertConjecture.positiveProduct k (fun _ => x)\n\n/-- Every product of one common positive length vanishes. -/\ndef EggertConjecture.Nilpotent (A : Type v) [Mul A] [Zero A] : Prop :=\n  ∃ k : ℕ, ∀ xs : Fin (k + 1) → A, EggertConjecture.positiveProduct k xs = 0\n\n/-- The span of the values of the power with `k + 1` factors. -/\ndef EggertConjecture.powerSpan (F : Type u) (A : Type v) [Field F]\n    [NonUnitalCommRing A] [Module F A] (k : ℕ) : Submodule F A :=\n  Submodule.span F (Set.range fun x : A => EggertConjecture.positivePower x k)\n\n/-- Eggert's dimension inequality in Bergman's Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (F : Type u) [Field F] [CharP F p] [PerfectRing F p]\n    (A : Type v) [NonUnitalCommRing A] [Module F A] [IsScalarTower F A A]\n    [SMulCommClass F A A] [FiniteDimensional F A],\n    EggertConjecture.Nilpotent A →\n      p * Module.finrank F (EggertConjecture.powerSpan F A (p - 1)) ≤ Module.finrank F A\n",
+    "state": "preparing",
+    "target_digest": "e1bb71af5e36d889bc0c867371d99a49e9fa5d2c976dbcd206dd0828e6219098"
+  },
+  "target_id": "proposition"
+}
